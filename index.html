@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Tafadzwa</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600;700&display=swap');
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe6e6 50%, #fff0f5 100%);
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Floating hearts background */
+        .heart {
+            position: absolute;
+            color: #ff69b4;
+            font-size: 20px;
+            animation: float 6s infinite ease-in-out;
+            opacity: 0.3;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        
+        .container {
+            position: relative;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.3);
+            max-width: 500px;
+            animation: fadeIn 1s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .name {
+            color: #ff1493;
+            font-family: 'Pacifico', cursive;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(255, 20, 147, 0.2);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        h1 {
+            color: #ff3366;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        img {
+            width: 280px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        img:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+        
+        button {
+            padding: 18px 40px;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s;
+        }
+        
+        #yesBtn {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        #yesBtn:hover {
+            transform: scale(1.15);
+            box-shadow: 0 12px 30px rgba(40, 167, 69, 0.4);
+        }
+        
+        #noBtn {
+            background: linear-gradient(135deg, #dc3545 0%, #ff6b6b 100%);
+            color: white;
+            position: relative;
+            transition: all 0.2s;
+        }
+        
+        #noBtn:hover {
+            transform: scale(0.95);
+        }
+        
+        .tease-text {
+            margin-top: 15px;
+            color: #ff1493;
+            font-size: 0.9rem;
+            font-weight: 600;
+            min-height: 20px;
+            animation: fadeIn 0.5s;
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: #ff69b4;
+            animation: confettiFall 3s linear;
+        }
+        
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts decoration -->
+    <div class="heart" style="left: 10%; top: 15%;">❤️</div>
+    <div class="heart" style="left: 85%; top: 25%; animation-delay: 1s;">💕</div>
+    <div class="heart" style="left: 20%; top: 75%; animation-delay: 2s;">💖</div>
+    <div class="heart" style="left: 90%; top: 70%; animation-delay: 1.5s;">💗</div>
+    <div class="heart" style="left: 5%; top: 50%; animation-delay: 0.5s;">💝</div>
+
+    <div class="container">
+        <div class="name">Tafadzwa 💕</div>
+        
+        
+        <img id="mainImage" src="https://tenor.com/view/i-love-u-gif-10935765782451246898.gif" alt="Cute animation">
+        
+        <h1 id="question">Will you be my Valentine? 💐</h1>
+        
+        <div class="buttons">
+            <button id="yesBtn" onclick="acceptLove()">Yes!</button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No</button>
+        </div>
+        
+        <div class="tease-text" id="teaseText"></div>
+    </div>
+
+    <script>
+        let noClickCount = 0;
+        const teaseMessages = [
+            "Come on, Tafadzwa! You know you want to say yes! 😊",
+            "The 'No' button is trying to escape! 🏃‍♂️",
+            "Why are you chasing the 'No' button? 😄",
+            "I think the 'No' button likes you... it keeps running away! 💨",
+            "Tafadzwa, just click 'Yes' already! 🥰",
+            "The 'No' button is getting tired of running! 😅",
+            "I see you're playing hard to get! 😏",
+            "Okay, I'll make the 'Yes' button bigger for you! 💚",
+            "Tafadzwa, you're making me nervous here! 😳",
+            "Is this fun for you? Because I'm sweating! 😂"
+        ];
+        
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            const teaseText = document.getElementById('teaseText');
+            
+            // Make "No" button move to random position
+            const x = Math.random() * (window.innerWidth - 150);
+            const y = Math.random() * (window.innerHeight - 100);
+            
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            
+            // Show tease message
+            teaseText.textContent = teaseMessages[Math.min(noClickCount, teaseMessages.length - 1)];
+            
+            // Gradually make "Yes" button bigger and more attractive
+            noClickCount++;
+            if (noClickCount > 2) {
+                const scale = 1 + (noClickCount * 0.1);
+                yesBtn.style.transform = `scale(${scale})`;
+            }
+            
+            // Make "No" button smaller over time
+            if (noClickCount > 3) {
+                const shrink = Math.max(0.5, 1 - (noClickCount * 0.08));
+                btn.style.transform = `scale(${shrink})`;
+            }
+            
+            // After many attempts, make "No" button nearly impossible to click
+            if (noClickCount > 7) {
+                btn.style.fontSize = '0.6rem';
+                btn.textContent = 'No?';
+            }
+        }
+
+        function acceptLove() {
+            // 🔔 NOTIFICATION: Save the response with timestamp
+            const responseData = {
+                answer: 'YES! 💖',
+                timestamp: new Date().toLocaleString(),
+                noButtonClicks: noClickCount
+            };
+            localStorage.setItem('valentineResponse', JSON.stringify(responseData));
+            
+            // Change browser tab title to notify you
+            document.title = '✅ SHE SAID YES! - Check the page!';
+            
+            createConfetti();
+            
+            // Change the image
+            document.getElementById('mainImage').src = "https://tenor.com/view/m-gif-7556977615911675392.gif";
+            
+            // Update message with her name
+            document.getElementById('question').innerHTML = "Yes! I knew you'd say yes 💖✨";
+            
+            // Hide buttons
+            document.getElementById('yesBtn').style.display = 'none';
+            document.getElementById('noBtn').style.display = 'none';
+            document.getElementById('teaseText').style.display = 'none';
+            
+            // Add special message
+            const container = document.querySelector('.container');
+            const message = document.createElement('p');
+            message.innerHTML = "See you on February 14th! 🌹<br><span style='font-size: 0.9rem; color: #666;'></span>";
+            message.style.marginTop = '20px';
+            message.style.fontSize = '1.3rem';
+            message.style.fontWeight = '600';
+            message.style.color = '#ff1493';
+            message.style.animation = 'fadeIn 1s ease-in';
+            container.appendChild(message);
+            
+            // Change background
+            document.body.style.background = 'linear-gradient(135deg, #ffcccc 0%, #ffb6c1 50%, #ff69b4 100%)';
+            
+            // Add more hearts
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => createFloatingHeart(), i * 200);
+            }
+        }
+        
+        function createConfetti() {
+            const colors = ['#ff69b4', '#ff1493', '#ffc0cb', '#ff6b6b', '#ffd700', '#ff4500'];
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 2 + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+        
+        function createFloatingHeart() {
+            const hearts = ['❤️', '💕', '💖', '💗', '💝', '💘'];
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.top = Math.random() * 100 + '%';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(heart);
+        }
+        
+        // 🔐 SECRET ADMIN PANEL - Press Ctrl+Shift+A to check if she responded
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.shiftKey && e.key === 'A') {
+                showAdminPanel();
+            }
+        });
+        
+        // 📱 MOBILE ACCESS: Triple-tap the top-left corner within 2 seconds
+        let tapCount = 0;
+        let tapTimer = null;
+        
+        document.addEventListener('click', function(e) {
+            // Check if click is in top-left corner (within 80px of top and left edges)
+            if (e.clientX < 80 && e.clientY < 80) {
+                tapCount++;
+                
+                // Reset timer on each tap
+                clearTimeout(tapTimer);
+                
+                // If 3 taps within 2 seconds, show admin panel
+                if (tapCount === 3) {
+                    showAdminPanel();
+                    tapCount = 0;
+                }
+                
+                // Reset tap count after 2 seconds of no taps
+                tapTimer = setTimeout(() => {
+                    tapCount = 0;
+                }, 2000);
+            }
+        });
+        
+        // 📱 ALTERNATIVE: Add secret URL parameter method
+        // Access admin by adding ?admin=check to the URL
+        window.addEventListener('load', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('admin') === 'check') {
+                setTimeout(showAdminPanel, 500);
+            }
+        });
+        
+        function showAdminPanel() {
+            const response = localStorage.getItem('valentineResponse');
+            
+            if (response) {
+                const data = JSON.parse(response);
+                alert(`🎉 VALENTINE RESPONSE NOTIFICATION 🎉\n\n` +
+                      `Answer: ${data.answer}\n` +
+                      `Timestamp: ${data.timestamp}\n` +
+                      `She clicked "No" ${data.noButtonClicks} times before saying yes! 😄\n\n` +
+                      `💡 Time to start planning that Valentine's date!`);
+            } else {
+                alert(`📭 No response yet!\n\nTafadzwa hasn't answered yet. Keep waiting! 💕\n\n` +
+                      `Tip: Share the link and check back later.`);
+            }
+        }
+        
+        // Optional: Check on page load and update title if already answered
+        window.addEventListener('load', function() {
+            const response = localStorage.getItem('valentineResponse');
+            if (response) {
+                document.title = '✅ SHE SAID YES! - Check the page!';
+            }
+        });
+    </script>
+
+</body>
+</html>
